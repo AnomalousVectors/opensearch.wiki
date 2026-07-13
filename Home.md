@@ -4,9 +4,9 @@
 
 > Example hostnames such as `opensearch.url` appear in some commands and configs. Replace them with IPs or resolvable names.
 
-Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https://docs.opensearch.org/latest/dashboards/) for structured analysis of application assessment data. Stand up a local instance, point exporters and other tools at it, then search and review indexed findings in Dashboards. The [code repository](https://github.com/AnomalousVectors/opensearch) holds Compose, start scripts, and image sources; runtime images are on Docker Hub. This wiki is the primary documentation.
+Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https://docs.opensearch.org/latest/dashboards/) to support agentic pentest research. Stand up a local instance, point tools at it, then use the structured data for manual, automated, or agentic analysis. The [code repository](https://github.com/AnomalousVectors/opensearch) holds Compose, start scripts, and image sources; runtime images are on Docker Hub. This wiki is the primary documentation.
 
-The usual path today is engagement-oriented: run the stack beside your tooling (for example [Burp Exporter](https://github.com/AnomalousVectors/burp-exporter) — see its [wiki](https://github.com/AnomalousVectors/burp-exporter/wiki) for export setup), land data in indexes, and analyze it here. The stack is a single-node local deployment, not a multi-node production cluster.
+The usual path today is engagement-oriented: run the stack beside your tooling (for example [Burp Exporter](https://github.com/AnomalousVectors/burp-exporter) — see its [wiki](https://github.com/AnomalousVectors/burp-exporter/wiki) for export setup), land data in indexes, and analyze it here.
 
 | Page                                               | Contents                                                                 |
 | -------------------------------------------------- | ------------------------------------------------------------------------ |

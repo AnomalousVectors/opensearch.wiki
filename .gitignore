@@ -1,0 +1,11 @@
+# Ignore everything by default
+*
+!*/
+
+# Allowed Files
+!.gitignore
+!.gitattributes
+!Home.md
+!OpenSearch.md
+!OpenSearch-Dashboards.md
+!_Sidebar.md

@@ -4,7 +4,7 @@ API and storage plane for the Anomalous Vectors OpenSearch stack. For installati
 
 Hub image: [anomalousvectors/opensearch](https://hub.docker.com/r/anomalousvectors/opensearch)
 
-Examples below use `https://127.0.0.1:9200` and local credentials `admin` / `admin`. Substitute your password if you chose a different one at first start. On Windows PowerShell, invoke **`curl.exe`** (not the `curl` alias).
+Examples below use `https://127.0.0.1:9200` and local credentials `admin` / `admin`. Substitute your password if you chose a different one at first start. On Windows PowerShell, invoke **`curl`** (not the `curl` alias).
 
 ---
 
@@ -36,7 +36,7 @@ Authenticate with HTTP basic auth as user **`admin`** and the password establish
 
 ## Cross-platform `curl` notes
 
-- Prefer **`curl.exe`** on Windows PowerShell so flags such as `-sk` and `-u` behave as on macOS and Linux.
+- Prefer **`curl`** on Windows PowerShell so flags such as `-sk` and `-u` behave as on macOS and Linux.
 - Keep simple GETs on one line; they copy cleanly everywhere.
 - For JSON request bodies, write a small file and pass **`--data-binary "@filename.json"`**. That avoids shell-specific escaping differences between Bash, zsh, and PowerShell.
 - Examples use `admin:admin` only as a local default. Replace the password when yours differs.
@@ -46,10 +46,10 @@ Authenticate with HTTP basic auth as user **`admin`** and the password establish
 ## Validate the API
 
 ```shell
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/_cluster/health?pretty"
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/_cat/nodes?v"
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/_cat/indices?v&s=index"
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/_plugins/_security/authinfo?pretty"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/_cluster/health?pretty"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/_cat/nodes?v"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/_cat/indices?v&s=index"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/_plugins/_security/authinfo?pretty"
 ```
 
 Unauthenticated requests typically return **401**, which still indicates that the HTTPS endpoint is reachable.
@@ -67,15 +67,15 @@ Replace `YOUR_INDEX` with the index name created by your ingest path.
 ### Count, mapping, and sample documents
 
 ```shell
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/YOUR_INDEX/_count?pretty"
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/YOUR_INDEX/_mapping?pretty"
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/YOUR_INDEX/_search?pretty&size=10"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/YOUR_INDEX/_count?pretty"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/YOUR_INDEX/_mapping?pretty"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/YOUR_INDEX/_search?pretty&size=10"
 ```
 
 Wildcard index expressions are supported when your naming scheme uses a shared prefix, for example:
 
 ```shell
-curl.exe -sk -u "admin:admin" "https://127.0.0.1:9200/*tool-burp-traffic/_search?pretty&size=1&filter_path=hits.total,hits.hits._index"
+curl -sk -u "admin:admin" "https://127.0.0.1:9200/*tool-burp-traffic/_search?pretty&size=1&filter_path=hits.total,hits.hits._index"
 ```
 
 Use `filter_path` (or a small `size`) when indexes may contain large HTTP bodies or other sensitive payloads you do not want printed to the terminal.
@@ -94,7 +94,7 @@ Create `query.json`:
 Then:
 
 ```shell
-curl.exe -sk -u "admin:admin" -X GET "https://127.0.0.1:9200/YOUR_INDEX/_search?pretty" \
+curl -sk -u "admin:admin" -X GET "https://127.0.0.1:9200/YOUR_INDEX/_search?pretty" \
   -H "Content-Type: application/json" --data-binary "@query.json"
 ```
 
@@ -105,7 +105,7 @@ On Windows PowerShell, keep the command on one line or use the PowerShell line-c
 OpenSearch near-real-time search can lag briefly after bulk ingest. Force a refresh when you need documents visible immediately:
 
 ```shell
-curl.exe -sk -u "admin:admin" -X POST "https://127.0.0.1:9200/YOUR_INDEX/_refresh?pretty"
+curl -sk -u "admin:admin" -X POST "https://127.0.0.1:9200/YOUR_INDEX/_refresh?pretty"
 ```
 
 ### Delete an index
@@ -113,7 +113,7 @@ curl.exe -sk -u "admin:admin" -X POST "https://127.0.0.1:9200/YOUR_INDEX/_refres
 Destructive. Confirm the name first with `_cat/indices`.
 
 ```shell
-curl.exe -sk -u "admin:admin" -X DELETE "https://127.0.0.1:9200/YOUR_INDEX?pretty"
+curl -sk -u "admin:admin" -X DELETE "https://127.0.0.1:9200/YOUR_INDEX?pretty"
 ```
 
 ---

@@ -4,7 +4,7 @@ UI for exploring data in the Anomalous Vectors OpenSearch stack. For installatio
 
 Hub image: [anomalousvectors/opensearch-dashboards](https://hub.docker.com/r/anomalousvectors/opensearch-dashboards)
 
-Examples use `https://127.0.0.1:5601` and local credentials `admin` / `admin` unless you set a different password at first start. On Windows PowerShell, use **`curl.exe`**.
+Examples use `https://127.0.0.1:5601` and local credentials `admin` / `admin` unless you set a different password at first start. On Windows PowerShell, use **`curl`**.
 
 ---
 
@@ -42,7 +42,7 @@ Sign in as **`admin`** with the OpenSearch admin password from first start ([Hom
 ## Validate Dashboards
 
 ```shell
-curl.exe -sk -u admin:admin -H "osd-xsrf: true" "https://127.0.0.1:5601/api/status"
+curl -sk -u admin:admin -H "osd-xsrf: true" "https://127.0.0.1:5601/api/status"
 ```
 
 ---
@@ -83,7 +83,7 @@ Write `index-pattern.json` (adjust `title`, pattern id, and `timeFieldName` to m
 ```
 
 ```shell
-curl.exe -sk -u admin:admin \
+curl -sk -u admin:admin \
   -X POST "https://127.0.0.1:5601/api/saved_objects/index-pattern/YOUR_INDEX?overwrite=true" \
   -H "osd-xsrf: true" -H "Content-Type: application/json" \
   --data-binary "@index-pattern.json"
@@ -92,14 +92,14 @@ curl.exe -sk -u admin:admin \
 List patterns:
 
 ```shell
-curl.exe -sk -u admin:admin -H "osd-xsrf: true" \
+curl -sk -u admin:admin -H "osd-xsrf: true" \
   "https://127.0.0.1:5601/api/saved_objects/_find?type=index-pattern&per_page=100"
 ```
 
 Delete a pattern (by saved-object id):
 
 ```shell
-curl.exe -sk -u admin:admin -X DELETE \
+curl -sk -u admin:admin -X DELETE \
   "https://127.0.0.1:5601/api/saved_objects/index-pattern/YOUR_INDEX" \
   -H "osd-xsrf: true"
 ```
@@ -119,4 +119,4 @@ Then open Discover: `https://127.0.0.1:5601/app/data-explorer/discover`.
 ## See also
 
 - [Home](Home) — Quick Start, credentials, upgrades
-- [OpenSearch](OpenSearch) — API validation, queries, and common stack issues
+- [OpenSearch](OpenSearch) - API validation and queries

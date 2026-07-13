@@ -2,7 +2,7 @@
 
 > In early development. Expect breaking changes and incomplete surfaces.
 
-> Example hostnames such as `opensearch.url` and `opensearch-dashboards.url` appear in some commands and configs. Replace them with IPs or resolvable names.
+> Example hostnames such as `opensearch.url` appear in some commands and configs. Replace them with IPs or resolvable names.
 
 Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https://docs.opensearch.org/latest/dashboards/) for structured analysis of application assessment data. Stand up a local instance, point exporters and other tools at it, then search and review indexed findings in Dashboards. The [code repository](https://github.com/AnomalousVectors/opensearch) holds Compose, start scripts, and image sources; runtime images are on Docker Hub. This wiki is the primary documentation.
 
@@ -11,7 +11,7 @@ The usual path today is engagement-oriented: run the stack beside your tooling (
 | Page                                               | Contents                                                                 |
 | -------------------------------------------------- | ------------------------------------------------------------------------ |
 | **[Home](Home)** (this page)                       | Orientation, prerequisites, **Quick Start**, credentials, TLS, URLs, upgrades |
-| **[OpenSearch](OpenSearch)**                       | API endpoints, validation, ingest destinations, common stack issues      |
+| **[OpenSearch](OpenSearch)**                       | API endpoints, validation, and ingest destinations                       |
 | **[OpenSearch Dashboards](OpenSearch-Dashboards)** | UI access, Discover, index patterns, analysis after import               |
 
 ---
@@ -100,7 +100,7 @@ Windows:
 
 Compose from the repository root remains available, for example `docker compose -f compose.yml ps` or `docker compose -f compose.yml logs -f`.
 
-After the stack is healthy, point ingest tools at the OpenSearch API ([OpenSearch](OpenSearch)). That page also covers post-import API checks (counts, search, refresh), cross-platform `curl` usage, and gotchas such as single-node **yellow** status and large document fields. Reviewing indexed data in the UI is covered under [OpenSearch Dashboards](OpenSearch-Dashboards).
+After the stack is healthy, point ingest tools at the OpenSearch API ([OpenSearch](OpenSearch)). That page also covers post-import API checks (counts, search, refresh), cross-platform `curl` usage, single-node **yellow** status, and large document fields. Reviewing indexed data in the UI is covered under [OpenSearch Dashboards](OpenSearch-Dashboards).
 
 ---
 

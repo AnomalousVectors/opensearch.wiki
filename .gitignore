@@ -5,7 +5,7 @@
 # Allowed Files
 !.gitignore
 !.gitattributes
+!_Sidebar.md
 !Home.md
 !OpenSearch.md
 !OpenSearch-Dashboards.md
-!_Sidebar.md

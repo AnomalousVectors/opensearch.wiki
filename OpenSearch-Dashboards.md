@@ -1,55 +1,28 @@
 # OpenSearch Dashboards
 
-UI for exploring data in the Anomalous Vectors OpenSearch stack. For installation and lifecycle commands, see **[Home - Quick Start](Home#quick-start)**. For API validation and ingest destinations, see **[OpenSearch](OpenSearch)**.
-
-Hub image: [anomalousvectors/opensearch-dashboards](https://hub.docker.com/r/anomalousvectors/opensearch-dashboards)
-
-Examples use `https://127.0.0.1:5601` and local credentials `admin` / `admin` unless you set a different password at first start. On Windows PowerShell, use **`curl`**.
-
----
+UI for exploring data in the Anomalous Vectors OpenSearch stack. For the OpenSearch ingest API and client destinations, see **[OpenSearch](OpenSearch)**.
 
 ## After data is indexed
 
-When documents exist in OpenSearch, Dashboards is where you typically:
+When documents exist in OpenSearch, Dashboards is is a great place to start analysis. One can:
 
-- Browse and filter records in **Discover** (Lucene or DQL)
 - Define **index patterns** (or data views, depending on Dashboards version) so fields and time ranges resolve correctly
-- Inspect structured fields while working through an assessment
+- Browse and filter records in **Discover** (Lucene or DQL)
+- Inspect structured fields
 
-Curated saved visualizations are not baked into the image yet. Discover plus carefully chosen index patterns is the primary analysis path.
+Need be, accept the browser warning for the local self-signed certificate. Sign in as `admin` with the OpenSearch admin password from first start ([Home - Admin password](Home#admin-password)).
 
-Exporter configuration (including Burp Suite export) lives with those tools — see the [Burp Exporter wiki](https://github.com/AnomalousVectors/burp-exporter/wiki). This page assumes indexes already contain documents, or that you are preparing patterns for indexes you expect shortly.
+## Useful Endpoints
 
-Large HTTP bodies and similar fields: see [OpenSearch - Large documents and Discover](OpenSearch#large-documents-and-discover).
 
----
+| Context                                                                                    | URL                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Login                                                                                      | [https://127.0.0.1:5601/app/login](https://127.0.0.1:5601/app/login)                                                                                   |
+| [Index patterns](https://docs.opensearch.org/latest/dashboards/management/index-patterns/) | [https://127.0.0.1:5601/app/management/opensearch-dashboards/indexPatterns](https://127.0.0.1:5601/app/management/opensearch-dashboards/indexPatterns) |
+| [Discover](https://docs.opensearch.org/latest/dashboards/discover/index-discover/)         | [https://127.0.0.1:5601/app/data-explorer/discover](https://127.0.0.1:5601/app/data-explorer/discover)                                                 |
 
-## Endpoints
 
-| Context | URL |
-|---------|-----|
-| From the host (default) | `https://127.0.0.1:5601` |
-| Login | `https://127.0.0.1:5601/app/login` |
-| Discover | `https://127.0.0.1:5601/app/data-explorer/discover` |
-| Index patterns (management) | `https://127.0.0.1:5601/app/management/opensearch-dashboards/indexPatterns` |
 
-Accept the browser warning for the local self-signed certificate.
-
-Sign in as **`admin`** with the OpenSearch admin password from first start ([Home - Admin password](Home#admin-password)). Dashboards does not maintain a separate password store. The start script also supplies that password to Dashboards for its backend connection to OpenSearch on each run.
-
----
-
-## Validate Dashboards
-
-```shell
-curl -sk -u admin:admin -H "osd-xsrf: true" "https://127.0.0.1:5601/api/status"
-```
-
----
-
-## Discover and index patterns
-
-Official background: [Discover](https://docs.opensearch.org/latest/dashboards/discover/index-discover/), [Index patterns](https://docs.opensearch.org/latest/dashboards/management/index-patterns/).
 
 ### Recommended sequence
 
@@ -62,11 +35,13 @@ If you create patterns before any matching indexes exist, Discover may error unt
 
 ### Create an index pattern in the UI
 
-1. Open Discover: `https://127.0.0.1:5601/app/data-explorer/discover`.
+1. Open Discover: [https://127.0.0.1:5601/app/data-explorer/discover](https://127.0.0.1:5601/app/data-explorer/discover).
 2. Create an index pattern when prompted, or open [Index patterns](https://127.0.0.1:5601/app/management/opensearch-dashboards/indexPatterns).
 3. Enter the index name or pattern (for example `YOUR_INDEX` or a prefix expression).
 4. Choose the correct time field, then create the pattern.
 5. Return to Discover; the index should be searchable and responsive to refresh.
+
+
 
 ### Create an index pattern via API (file form)
 
@@ -104,7 +79,7 @@ curl -sk -u admin:admin -X DELETE \
   -H "osd-xsrf: true"
 ```
 
----
+
 
 ## Example: Burp Exporter default index names (optional)
 
@@ -112,11 +87,14 @@ curl -sk -u admin:admin -X DELETE \
 
 Exporter destination authentication and TLS options belong in the [Burp Exporter wiki](https://github.com/AnomalousVectors/burp-exporter/wiki). If you create patterns before any matching indexes exist, Discover may error until data appears. Prefer creating patterns after those indexes have received data at least once, then refresh field lists if mappings evolve.
 
-Then open Discover: `https://127.0.0.1:5601/app/data-explorer/discover`.
+Then open Discover: [https://127.0.0.1:5601/app/data-explorer/discover](https://127.0.0.1:5601/app/data-explorer/discover).
 
----
+## Known limits
+
+Proxy traffic and similar corpora often include large string fields (for example full HTTP bodies), which can make Discover slow or hit response size limits. This image already disables in-row Discover term highlighting for that reason. For the JSON parse ceiling and related details, see [OpenSearch - Known limits](OpenSearch#known-limits).
 
 ## See also
 
-- [Home](Home) — Quick Start, credentials, upgrades
+- [Home](Home) - Quick Start, credentials, upgrades
 - [OpenSearch](OpenSearch) - API validation and queries
+

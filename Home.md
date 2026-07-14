@@ -1,29 +1,6 @@
 # Anomalous Vectors OpenSearch
 
-> In early development. Expect breaking changes and incomplete surfaces.
-
-> Example hostnames such as `opensearch.url` appear in some commands and configs. Replace them with IPs or resolvable names.
-
-Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https://docs.opensearch.org/latest/dashboards/) to support agentic pentest research. Stand up a local instance, point tools at it, then use the structured data for manual, automated, or agentic analysis. The [code repository](https://github.com/AnomalousVectors/opensearch) holds Compose, start scripts, and image sources; runtime images are on Docker Hub. This wiki is the primary documentation.
-
-The usual path today is engagement-oriented: run the stack beside your tooling (for example [Burp Exporter](https://github.com/AnomalousVectors/burp-exporter) — see its [wiki](https://github.com/AnomalousVectors/burp-exporter/wiki) for export setup), land data in indexes, and analyze it here.
-
-| Page                                               | Contents                                                                 |
-| -------------------------------------------------- | ------------------------------------------------------------------------ |
-| **[Home](Home)** (this page)                       | Orientation, prerequisites, **Quick Start**, credentials, TLS, URLs, upgrades |
-| **[OpenSearch](OpenSearch)**                       | API endpoints, validation, and ingest destinations                       |
-| **[OpenSearch Dashboards](OpenSearch-Dashboards)** | UI access, Discover, index patterns, analysis after import               |
-
----
-
-## Hub images and tags
-
-- [anomalousvectors/opensearch](https://hub.docker.com/r/anomalousvectors/opensearch)
-- [anomalousvectors/opensearch-dashboards](https://hub.docker.com/r/anomalousvectors/opensearch-dashboards)
-
-Images use versioned tags such as `3.7.0-av.1` (there is no floating `latest`). To move to newer images, see [Upgrading images](#upgrading-images). Published builds target **linux/amd64** and **linux/arm64**.
-
----
+Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https://docs.opensearch.org/latest/dashboards/) to support agentic pentest research. Stand up a local instance, point tools at it, then use the structured data for manual, automated, or agentic analysis. The [code repository](https://github.com/AnomalousVectors/opensearch) holds Compose and start scripts. These pull the matching runtime images from Docker Hub.
 
 ## Prerequisites
 
@@ -32,9 +9,9 @@ Images use versioned tags such as `3.7.0-av.1` (there is no floating `latest`). 
   - [Docker Engine](https://docs.docker.com/engine/install/) (Linux) — follow the guide for your distribution; see also [Install Docker Compose](https://docs.docker.com/compose/install/)
 - **Git**, to obtain and update the code repository.
 
----
-
 ## Quick Start
+
+### Clone and Configure Environment
 
 ```shell
 git clone https://github.com/AnomalousVectors/opensearch.git
@@ -42,21 +19,23 @@ cd opensearch
 cp .env.example .env
 ```
 
+> Example hostnames such as `opensearch.url` appear in some commands and configs. Replace them with IPs or resolvable names.
+
 Edit `.env` using the comments in `.env.example` as a guide:
 
-- Set **`DATA_VOLUME_ROOT`** to a persistent path **outside** the repository (indexes, logs, TLS material)
-- Adjust **`OPENSEARCH_JAVA_OPTS`** (`-Xms` / `-Xmx`) for the size of datasets you expect to retain
+- Set `DATA_VOLUME_ROOT` to a persistent path **outside** the repository (indexes, logs, TLS material)
+- Adjust `OPENSEARCH_JAVA_OPTS` (`-Xms` / `-Xmx`) if needed. The defaults in `.env.example` are usually fine on most systems; raise heap for heavy ingest, large documents, or demanding Discover use, and leave enough host RAM outside the JVM for the OS page cache.
 
 ### Start
 
-Linux / macOS (set execute bits once after clone if required):
+Linux / macOS:
 
 ```shell
 chmod +x scripts/*.sh
 ./scripts/start.sh
 ```
 
-Windows (PowerShell, repository root):
+Windows:
 
 ```powershell
 .\scripts\start.ps1
@@ -65,20 +44,20 @@ Windows (PowerShell, repository root):
 Behavior of the start script:
 
 1. **First run** (no OpenSearch data yet under `${DATA_VOLUME_ROOT}/data`):
-   - Prompts for an initial `admin` password (with confirmation)
-   - Reminds you to save it
-   - Starts OpenSearch (TLS certificates generate under `${DATA_VOLUME_ROOT}/certs`)
-   - Validates the password
-   - Starts Dashboards
+  - Prompts for an initial `admin` password (with confirmation)
+  - Reminds you to save it
+  - Starts OpenSearch (TLS certificates generate under `${DATA_VOLUME_ROOT}/certs`)
+  - Validates the password
+  - Starts Dashboards
 2. **Subsequent runs**:
-   - Starts OpenSearch
-   - Prompts for the admin password and validates it
-   - Starts Dashboards with that credential for the Dashboards-to-OpenSearch connection for this run only
-   - The password is not written to `.env`
+  - Starts OpenSearch
+  - Prompts for the admin password and validates it
+  - Starts Dashboards with that credential for the Dashboards-to-OpenSearch connection for this run only
+  - The password is not written to `.env`
 
-Certificates are self-signed and intended for local use. To use your own, see [TLS certificates](#tls-certificates).
+Self-signed certificates are automatically generated  for convenience. To use your own, see [TLS certificates](#tls-certificates).
 
-### Stop, destroy, and health
+### Stop, Destroy, and Health
 
 Linux / macOS:
 
@@ -102,15 +81,11 @@ Compose from the repository root remains available, for example `docker compose 
 
 After the stack is healthy, point ingest tools at the OpenSearch API ([OpenSearch](OpenSearch)). That page also covers post-import API checks (counts, search, refresh), cross-platform `curl` usage, single-node **yellow** status, and large document fields. Reviewing indexed data in the UI is covered under [OpenSearch Dashboards](OpenSearch-Dashboards).
 
----
-
 ## Admin password
 
 On first start, the script asks you to create the OpenSearch `admin` password. **Retain it outside the repository.** This project does not store that plaintext password in `.env`. OpenSearch persists only a hash. Use the same credential for Dashboards login and for API access as user `admin`.
 
 Recovery and rotation are your responsibility. If the current password is known, see OpenSearch’s [Change Password API](https://docs.opensearch.org/latest/api-reference/security/authentication/change-password/). For broader Security plugin recovery, begin with OpenSearch’s documentation on [applying security configuration](https://docs.opensearch.org/latest/security/configuration/security-admin/).
-
----
 
 ## TLS certificates
 
@@ -120,19 +95,17 @@ On first start, if `${DATA_VOLUME_ROOT}/certs` is missing required files, the st
 
 Place your files in `${DATA_VOLUME_ROOT}/certs` before starting (or replace the generated files and restart). This stack expects:
 
-| File | Role |
-|------|------|
-| `root-ca.pem` | CA certificate (trusted by OpenSearch and Dashboards) |
-| `node.pem` | OpenSearch HTTP/transport certificate |
-| `node-key.pem` | OpenSearch private key |
-| `dashboards.pem` | OpenSearch Dashboards certificate |
-| `dashboards-key.pem` | OpenSearch Dashboards private key |
+| File                 | Role                                                  |
+| -------------------- | ----------------------------------------------------- |
+| `root-ca.pem`        | CA certificate (trusted by OpenSearch and Dashboards) |
+| `node.pem`           | OpenSearch HTTP/transport certificate                 |
+| `node-key.pem`       | OpenSearch private key                                |
+| `dashboards.pem`     | OpenSearch Dashboards certificate                     |
+| `dashboards-key.pem` | OpenSearch Dashboards private key                     |
 
 Optional: `root-ca-key.pem` if you want the stack tooling able to mint additional leaf certificates from that CA.
 
 The entrypoint creates only **missing** files, so a complete custom set in that directory is left as-is.
-
----
 
 ## URLs
 
@@ -143,8 +116,6 @@ From the host, use:
 
 Inside Compose, OpenSearch is also reachable as `https://opensearch.url:9200` (service alias). See the note at the top of this page about example hostnames.
 
----
-
 ## Upgrading images
 
 ```shell
@@ -154,8 +125,6 @@ scripts/start.sh # or .\scripts\start.ps1 on Windows
 ```
 
 Your data under `DATA_VOLUME_ROOT` is left in place.
-
----
 
 ## Contributing and license
 

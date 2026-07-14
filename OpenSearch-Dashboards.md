@@ -91,7 +91,11 @@ Then open Discover: [https://127.0.0.1:5601/app/data-explorer/discover](https://
 
 ## Known limits
 
-Proxy traffic and similar corpora often include large string fields (for example full HTTP bodies), which can make Discover slow or hit response size limits. This image already disables in-row Discover term highlighting for that reason. For the JSON parse ceiling and related details, see [OpenSearch - Known limits](OpenSearch#known-limits).
+Proxy traffic and similar corpora often include large string fields (for example full HTTP bodies), which can make Discover slow or hit response size limits.
+
+This image sets OpenSearch Dashboards `doc_table:highlight` to `false` (`uiSettings.overrides` in the baked config). That disables **Discover document-table search-term highlighting** (and the heavy highlight payloads those requests can produce on nested body fields). It does not disable all highlighting in the product. Indexed fields remain searchable; only that Discover table highlight behavior is turned off.
+
+OpenSearch also raises the per-string JSON parse ceiling via `OPENSEARCH_JAVA_OPTS` (`-Dopensearch.json.max_string_length=200000000` in `.env.example`). Raise it further only if API or Discover responses still hit Jackson `StreamReadConstraints` limits.
 
 ## See also
 

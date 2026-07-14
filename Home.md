@@ -89,19 +89,25 @@ Recovery and rotation are your responsibility. If the current password is known,
 
 ## TLS certificates
 
-On first start, if `${DATA_VOLUME_ROOT}/certs` is missing required files, the stack generates a local self-signed CA and server certificates there.
+On first start, if `${DATA_VOLUME_ROOT}/certs` is missing required files, the stack generates a local self-signed CA and server certificates there. Generated OpenSearch leaf files are named `opensearch.pem` / `opensearch-key.pem` (CN=`opensearch`, with SANs for `localhost`, `opensearch`, and `opensearch.url`). Dashboards leaves use `dashboards.pem` / `dashboards-key.pem`. `root-ca.srl` may appear as an OpenSSL serial artifact; clients do not need it.
 
 ### Use your own certificates
 
-Place your files in `${DATA_VOLUME_ROOT}/certs` before starting (or replace the generated files and restart). This stack expects:
+Prefer placing your files in `${DATA_VOLUME_ROOT}/certs` **before the first start**.
 
-| File                 | Role                                                  |
-| -------------------- | ----------------------------------------------------- |
-| `root-ca.pem`        | CA certificate (trusted by OpenSearch and Dashboards) |
-| `node.pem`           | OpenSearch HTTP/transport certificate                 |
-| `node-key.pem`       | OpenSearch private key                                |
-| `dashboards.pem`     | OpenSearch Dashboards certificate                     |
-| `dashboards-key.pem` | OpenSearch Dashboards private key                     |
+If the stack has already generated certificates, replace those files and **restart the stack** (`scripts/start.sh` or `.\scripts\start.ps1`, or an equivalent compose down/up). OpenSearch and Dashboards do not reload new PEM files while running.
+
+This stack expects:
+
+| File                   | Role                                                  |
+| ---------------------- | ----------------------------------------------------- |
+| `root-ca.pem`          | CA certificate (trusted by OpenSearch and Dashboards) |
+| `opensearch.pem`       | OpenSearch HTTP/transport certificate                 |
+| `opensearch-key.pem`   | OpenSearch private key                                |
+| `dashboards.pem`       | OpenSearch Dashboards certificate                     |
+| `dashboards-key.pem`   | OpenSearch Dashboards private key                     |
+
+Leaf certificates should match what the stack uses for identity (OpenSearch leaf CN=`opensearch` with SANs covering how you reach the API; Dashboards leaf CN=`opensearch-dashboards`). Clients that verify TLS must trust `root-ca.pem` (or use an insecure trust mode deliberately).
 
 Optional: `root-ca-key.pem` if you want the stack tooling able to mint additional leaf certificates from that CA.
 

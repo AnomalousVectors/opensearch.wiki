@@ -24,7 +24,7 @@ Typical next steps:
 | Inside the Docker network | `https://opensearch.url:9200` (Compose alias) |
 
 
-TLS uses a self-signed certificate created on first start under `${DATA_VOLUME_ROOT}/certs`. For local clients, use insecure-TLS options (for example `curl -sk`) or install/trust the generated material deliberately.
+TLS uses a self-signed certificate created on first start under `${DATA_VOLUME_ROOT}/certs` (see [Home - TLS certificates](Home#tls-certificates) for filenames and custom certs). For local clients, use insecure-TLS options (for example `curl -sk`) or trust `root-ca.pem` deliberately.
 
 Authenticate with HTTP basic auth as user `admin` and the password established at first start (see [Home - Admin password](Home#admin-password)).
 
@@ -119,14 +119,6 @@ curl -sk -u "admin:admin" -X DELETE "https://127.0.0.1:9200/YOUR_INDEX?pretty"
 | TLS      | Self-signed; disable verification or trust the certificate as your policy allows     |
 
 Tool-specific options remain with that tool. Burp-oriented setup: [Burp Exporter](https://github.com/AnomalousVectors/burp-exporter) / [its wiki](https://github.com/AnomalousVectors/burp-exporter/wiki).
-
-## Known limits
-
-### Large documents and Discover
-
-Proxy traffic and similar corpora often store large string fields (for example full HTTP bodies). This stack raises OpenSearch’s per-string JSON parse ceiling via `OPENSEARCH_JAVA_OPTS` (`-Dopensearch.json.max_string_length=200000000` in `.env.example`). Raise it further only if API or Discover responses still hit Jackson `StreamReadConstraints` limits.
-
-OpenSearch Dashboards in this image disables in-row Discover term highlighting (`doc_table:highlight: false`) so wildcard highlight requests do not inflate responses for nested body fields. Indexed content remains available; only that Discover highlight behavior is turned off.
 
 ## See also
 

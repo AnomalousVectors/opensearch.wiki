@@ -113,6 +113,8 @@ Optional: `root-ca-key.pem` if you want the stack tooling able to mint additiona
 
 The entrypoint creates only **missing** files, so a complete custom set in that directory is left as-is.
 
+Private keys (`*-key.pem`) are restricted on start: mode `600` (and the certs directory `700`) on Linux/macOS host mounts; on Windows, NTFS ACLs allow only the current user and Administrators. Public certificates are not world-shared via a loose certs directory ACL. Keep `DATA_VOLUME_ROOT` on a path other local users cannot read.
+
 ## URLs
 
 From the host, use:

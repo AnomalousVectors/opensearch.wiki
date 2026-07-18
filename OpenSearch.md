@@ -1,5 +1,3 @@
-# OpenSearch
-
 API and storage plane for the Anomalous Vectors OpenSearch stack. For installation and lifecycle commands, see **[Home - Quick Start](Home#quick-start)**. For interactive exploration after documents are indexed, see **[OpenSearch Dashboards](OpenSearch-Dashboards)**.
 
 ## After the stack is up
@@ -109,14 +107,19 @@ Destructive. Confirm the name first with `_cat/indices`.
 ```shell
 curl -sk -u "admin:admin" -X DELETE "https://127.0.0.1:9200/YOUR_INDEX?pretty"
 ```
+
+
+
 ## Destination for ingest clients
 
-| Setting  | Typical local value                                                                  |
-| -------- | ------------------------------------------------------------------------------------ |
-| Base URL | `https://127.0.0.1:9200` (or `https://<accessibleIPOrHostname>:9200`) |
-| Username | `admin` (Insecure default, but can be changed)                                                                              |
-| Password | Your OpenSearch password                                                       |
-| TLS      | Self-signed; disable verification or trust the certificate as your policy allows     |
+
+| Setting  | Typical local value                                                              |
+| -------- | -------------------------------------------------------------------------------- |
+| Base URL | `https://127.0.0.1:9200` (or `https://<accessibleIPOrHostname>:9200`)            |
+| Username | `admin` (Insecure default, but can be changed)                                   |
+| Password | Your OpenSearch password                                                         |
+| TLS      | Self-signed; disable verification or trust the certificate as your policy allows |
+
 
 Tool-specific options remain with that tool. Burp-oriented setup: [Burp Exporter](https://github.com/AnomalousVectors/burp-exporter) / [its wiki](https://github.com/AnomalousVectors/burp-exporter/wiki).
 

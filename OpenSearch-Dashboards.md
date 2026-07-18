@@ -1,5 +1,3 @@
-# OpenSearch Dashboards
-
 UI for exploring data in the Anomalous Vectors OpenSearch stack. For the OpenSearch ingest API and client destinations, see **[OpenSearch](OpenSearch)**.
 
 ## After data is indexed

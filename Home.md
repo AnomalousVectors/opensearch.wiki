@@ -3,8 +3,8 @@ Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https:/
 ## Prerequisites
 
 - **Docker** with **Compose V2** (`docker compose version`). Install from Docker’s docs rather than distribution-default packages when possible:
-  - [Docker Desktop](https://docs.docker.com/desktop/) (Windows, macOS, and Linux) — includes Compose
-  - [Docker Engine](https://docs.docker.com/engine/install/) (Linux) — follow the guide for your distribution; see also [Install Docker Compose](https://docs.docker.com/compose/install/)
+    - [Docker Desktop](https://docs.docker.com/desktop/) (Windows, macOS, and Linux) — includes Compose
+    - [Docker Engine](https://docs.docker.com/engine/install/) (Linux) — follow the guide for your distribution; see also [Install Docker Compose](https://docs.docker.com/compose/install/)
 - **Git**, to obtain and update the code repository.
 
 ## Quick Start
@@ -42,16 +42,16 @@ Windows:
 Behavior of the start script:
 
 1. **First run** (no OpenSearch data yet under `${DATA_VOLUME_ROOT}/data`):
-  - Prompts for an initial `admin` password (with confirmation)
-  - Reminds you to save it
-  - Starts OpenSearch (TLS certificates generate under `${DATA_VOLUME_ROOT}/certs`)
-  - Validates the password
-  - Starts Dashboards
+    - Prompts for an initial `admin` password (with confirmation)
+    - Reminds you to save it
+    - Starts OpenSearch (TLS certificates generate under `${DATA_VOLUME_ROOT}/certs`)
+    - Validates the password
+    - Starts Dashboards
 2. **Subsequent runs**:
-  - Starts OpenSearch
-  - Prompts for the admin password and validates it
-  - Starts Dashboards with that credential for the Dashboards-to-OpenSearch connection for this run only
-  - The password is not written to `.env`
+    - Starts OpenSearch
+    - Prompts for the admin password and validates it
+    - Starts Dashboards with that credential for the Dashboards-to-OpenSearch connection for this run only
+    - The password is not written to `.env`
 
 Self-signed certificates are automatically generated  for convenience. To use your own, see [TLS certificates](#tls-certificates).
 

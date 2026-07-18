@@ -1,5 +1,3 @@
-# Anomalous Vectors OpenSearch
-
 Custom [OpenSearch](https://opensearch.org/) and [OpenSearch Dashboards](https://docs.opensearch.org/latest/dashboards/) to support agentic pentest research. Stand up a local instance, point tools at it, then use the structured data for manual, automated, or agentic analysis. The [code repository](https://github.com/AnomalousVectors/opensearch) holds Compose and start scripts. These pull the matching runtime images from Docker Hub.
 
 ## Prerequisites

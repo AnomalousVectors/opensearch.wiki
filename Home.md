@@ -42,18 +42,15 @@ Windows:
 Behavior of the start script:
 
 1. **First run** (no OpenSearch data yet under `${DATA_VOLUME_ROOT}/data`):
-    - Prompts for an initial `admin` password (with confirmation)
-    - Reminds you to save it
-    - Starts OpenSearch (TLS certificates generate under `${DATA_VOLUME_ROOT}/certs`)
-    - Validates the password
-    - Starts Dashboards
-2. **Subsequent runs**:
+    - Prompts for an initial `admin` password (with confirmation) and reminds you to save it
+    - Starts OpenSearch (TLS certificates generate under `${DATA_VOLUME_ROOT}/certs` if needed)
+    - Validates the password against OpenSearch, then starts Dashboards
+2. **Subsequent runs** (data already present):
     - Starts OpenSearch
-    - Prompts for the admin password and validates it
-    - Starts Dashboards with that credential for the Dashboards-to-OpenSearch connection for this run only
-    - The password is not written to `.env`
+    - Prompts again for the same `admin` password, validates it, then starts Dashboards
+    - That typed password is used only for this run so Dashboards can talk to OpenSearch; it is not persisted on disk
 
-Self-signed certificates are automatically generated  for convenience. To use your own, see [TLS certificates](#tls-certificates).
+Self-signed certificates are automatically generated for convenience. To use your own, see [TLS certificates](#tls-certificates).
 
 ### Stop, Destroy, and Health
 
@@ -81,9 +78,11 @@ After the stack is healthy, point ingest tools at the OpenSearch API ([OpenSearc
 
 ## Admin password
 
-On first start, the script asks you to create the OpenSearch `admin` password. **Retain it outside the repository.** This project does not store that plaintext password in `.env`. OpenSearch persists only a hash. Use the same credential for Dashboards login and for API access as user `admin`.
+OpenSearch stores only a **hash** of the `admin` password in its security index under `DATA_VOLUME_ROOT`. Keep the plaintext yourself; the start script does not save it. Use the same `admin` credential for the Dashboards login UI and for API clients.
 
-Recovery and rotation are your responsibility. If the current password is known, see OpenSearch’s [Change Password API](https://docs.opensearch.org/latest/api-reference/security/authentication/change-password/). For broader Security plugin recovery, begin with OpenSearch’s documentation on [applying security configuration](https://docs.opensearch.org/latest/security/configuration/security-admin/).
+On every start after the first, the script asks for that password again so Dashboards can connect to OpenSearch for that run. Browser and API logins use the same saved credential.
+
+Recovery and rotation are your responsibility. If the current password is known, see OpenSearch's [Change Password API](https://docs.opensearch.org/latest/api-reference/security/authentication/change-password/). For broader Security plugin recovery, begin with OpenSearch's documentation on [applying security configuration](https://docs.opensearch.org/latest/security/configuration/security-admin/).
 
 ## TLS certificates
 
@@ -135,3 +134,4 @@ Your data under `DATA_VOLUME_ROOT` is left in place.
 ## Contributing and license
 
 Issues and pull requests are welcome on the [code repository](https://github.com/AnomalousVectors/opensearch). The project is licensed under the [MIT License](https://github.com/AnomalousVectors/opensearch/blob/main/LICENSE).
+

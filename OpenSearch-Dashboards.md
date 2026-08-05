@@ -33,8 +33,10 @@ If you create patterns before any matching indexes exist, Discover may error unt
 
 ### Create an index pattern in the UI
 
-1. Open Discover: [https://127.0.0.1:5601/app/data-explorer/discover](https://127.0.0.1:5601/app/data-explorer/discover).
-2. Create an index pattern when prompted, or open [Index patterns](https://127.0.0.1:5601/app/management/opensearch-dashboards/indexPatterns).
+Reference: https://docs.opensearch.org/latest/dashboards/management/index-patterns/
+
+1. Navigate to https://127.0.0.1:5601/app/management/opensearch-dashboards/indexPatterns.
+2. Click 'Create index pattern'
 3. Enter the index name or pattern (for example `YOUR_INDEX` or a prefix expression).
 4. Choose the correct time field, then create the pattern.
 5. Return to Discover; the index should be searchable and responsive to refresh.

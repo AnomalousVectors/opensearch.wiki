@@ -47,8 +47,7 @@ Behavior of the start script:
     - Validates the password against OpenSearch, then starts Dashboards
 2. **Subsequent runs** (data already present):
     - Starts OpenSearch
-    - Prompts again for the same `admin` password, validates it, then starts Dashboards
-    - That typed password is used only for this run so Dashboards can talk to OpenSearch; it is not persisted on disk
+    - Prompts for the current `admin` password, validates it, then starts Dashboards using that password
 
 Self-signed certificates are automatically generated for convenience. To use your own, see [TLS certificates](#tls-certificates).
 
@@ -70,7 +69,7 @@ Windows:
 .\scripts\health.ps1
 ```
 
-`stop` and `destroy` remove Compose containers and the associated network (`destroy` runs `compose down --remove-orphans`). Neither removes files under `DATA_VOLUME_ROOT`. Delete that directory only when you intend a full reset.
+`stop` stops the containers. `destroy` removes the containers and the Compose network. Neither removes files under `DATA_VOLUME_ROOT`. For a fresh installation without deleting existing data, set `DATA_VOLUME_ROOT` to a new, empty directory before starting.
 
 Compose from the repository root remains available, for example `docker compose -f compose.yml ps` or `docker compose -f compose.yml logs -f`.
 
@@ -78,9 +77,9 @@ After the stack is healthy, point ingest tools at the OpenSearch API ([OpenSearc
 
 ## Admin password
 
-OpenSearch stores only a **hash** of the `admin` password in its security index under `DATA_VOLUME_ROOT`. Keep the plaintext yourself; the start script does not save it. Use the same `admin` credential for the Dashboards login UI and for API clients.
+On a fresh installation, the stack creates one internal user, `admin`, with the password you choose. There is no default password. The stack does not create the bundled demo accounts.
 
-On every start after the first, the script asks for that password again so Dashboards can connect to OpenSearch for that run. Browser and API logins use the same saved credential.
+OpenSearch stores a **hash** of the password in its security index under `DATA_VOLUME_ROOT`. Save your password for Dashboards and API access. On subsequent starts, the script asks for the current password so Dashboards can connect to OpenSearch. This prompt does not reset the password.
 
 Recovery and rotation are your responsibility. If the current password is known, see OpenSearch's [Change Password API](https://docs.opensearch.org/latest/api-reference/security/authentication/change-password/). For broader Security plugin recovery, begin with OpenSearch's documentation on [applying security configuration](https://docs.opensearch.org/latest/security/configuration/security-admin/).
 
@@ -129,7 +128,7 @@ git pull
 scripts/start.sh # or .\scripts\start.ps1 on Windows
 ```
 
-Your data under `DATA_VOLUME_ROOT` is left in place.
+Upgrading with the same `DATA_VOLUME_ROOT` preserves your data, existing users, and passwords. It does not remove accounts created by earlier versions.
 
 ## Contributing and license
 

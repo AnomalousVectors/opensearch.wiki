@@ -8,7 +8,7 @@ When documents exist in OpenSearch, Dashboards is is a great place to start anal
 - Browse and filter records in **Discover** (Lucene or DQL)
 - Inspect structured fields
 
-Need be, accept the browser warning for the local self-signed certificate. Sign in as `admin` with the OpenSearch admin password from first start ([Home - Admin password](Home#admin-password)).
+If needed, accept the browser warning for the local self-signed certificate. Sign in as `admin` with your current [OpenSearch admin password](Home#admin-password).
 
 ## Useful Endpoints
 
@@ -45,6 +45,8 @@ Reference: https://docs.opensearch.org/latest/dashboards/management/index-patter
 
 ### Create an index pattern via API (file form)
 
+The `curl` examples prompt for your `admin` password.
+
 Write `index-pattern.json` (adjust `title`, pattern id, and `timeFieldName` to match your data):
 
 ```json
@@ -58,7 +60,7 @@ Write `index-pattern.json` (adjust `title`, pattern id, and `timeFieldName` to m
 ```
 
 ```shell
-curl -sk -u admin:admin \
+curl -sk -u admin \
   -X POST "https://127.0.0.1:5601/api/saved_objects/index-pattern/YOUR_INDEX?overwrite=true" \
   -H "osd-xsrf: true" -H "Content-Type: application/json" \
   --data-binary "@index-pattern.json"
@@ -67,14 +69,14 @@ curl -sk -u admin:admin \
 List patterns:
 
 ```shell
-curl -sk -u admin:admin -H "osd-xsrf: true" \
+curl -sk -u admin -H "osd-xsrf: true" \
   "https://127.0.0.1:5601/api/saved_objects/_find?type=index-pattern&per_page=100"
 ```
 
 Delete a pattern (by saved-object id):
 
 ```shell
-curl -sk -u admin:admin -X DELETE \
+curl -sk -u admin -X DELETE \
   "https://127.0.0.1:5601/api/saved_objects/index-pattern/YOUR_INDEX" \
   -H "osd-xsrf: true"
 ```

@@ -26,6 +26,13 @@ TLS uses a self-signed certificate created on first start under `${DATA_VOLUME_R
 
 Use HTTP Basic authentication with `admin` and the current password (see [Home - Admin password](Home#admin-password)).
 
+Certificate authentication is also enabled. Present the generated ingest-client certificate and its private key; the authenticated username is `client` and it has full access. Do not use `opensearch.pem` for this. That certificate identifies the OpenSearch server.
+
+```shell
+curl -sk --cert "${DATA_VOLUME_ROOT}/certs/client.pem" --key "${DATA_VOLUME_ROOT}/certs/client-key.pem" \
+  "https://127.0.0.1:9200/_plugins/_security/authinfo?pretty"
+```
+
 ## Cross-platform `curl` notes
 
 - On Windows PowerShell 5.1, use `curl.exe` (not bare `curl`, which is an alias for `Invoke-WebRequest`) so flags such as `-sk` and `-u` match Linux and macOS.
@@ -120,6 +127,7 @@ curl -sk -u admin -X DELETE "https://127.0.0.1:9200/YOUR_INDEX?pretty"
 | Password | Your OpenSearch password                                                         |
 | TLS      | Self-signed; disable verification or trust the certificate as your policy allows |
 
+For certificate authentication, use `client.pem` and `client-key.pem` instead of the username and password. Leave the private-key passphrase empty.
 
 Tool-specific options remain with that tool. Burp-oriented setup: [Burp Exporter](https://github.com/AnomalousVectors/burp-exporter) / [its wiki](https://github.com/AnomalousVectors/burp-exporter/wiki).
 

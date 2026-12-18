@@ -85,7 +85,7 @@ Recovery and rotation are your responsibility. If the current password is known,
 
 ## TLS certificates
 
-On first start, if `${DATA_VOLUME_ROOT}/certs` is missing required files, the stack generates a local self-signed CA and server certificates there. Generated OpenSearch leaf files are named `opensearch.pem` / `opensearch-key.pem` (CN=`opensearch`, with SANs for `localhost`, `opensearch`, and `opensearch.url`). Dashboards leaves use `dashboards.pem` / `dashboards-key.pem`. `root-ca.srl` may appear as an OpenSSL serial artifact; clients do not need it.
+On first start, if `${DATA_VOLUME_ROOT}/certs` is missing required files, the stack generates a local self-signed CA, server certificates, and one ingest-client certificate there. Generated OpenSearch leaf files are named `opensearch.pem` / `opensearch-key.pem` (CN=`opensearch`, with SANs for `localhost`, `opensearch`, and `opensearch.url`). Dashboards leaves use `dashboards.pem` / `dashboards-key.pem`. The ingest client uses `client.pem` / `client-key.pem` (CN=`client`, no passphrase). `root-ca.srl` may appear as an OpenSSL serial artifact; clients do not need it.
 
 ### Use your own certificates
 
@@ -102,8 +102,10 @@ This stack expects:
 | `opensearch-key.pem`   | OpenSearch private key                                |
 | `dashboards.pem`       | OpenSearch Dashboards certificate                     |
 | `dashboards-key.pem`   | OpenSearch Dashboards private key                     |
+| `client.pem`           | Ingest-client certificate                             |
+| `client-key.pem`       | Ingest-client private key                             |
 
-Leaf certificates should match what the stack uses for identity (OpenSearch leaf CN=`opensearch` with SANs covering how you reach the API; Dashboards leaf CN=`opensearch-dashboards`). Clients that verify TLS must trust `root-ca.pem` (or use an insecure trust mode deliberately).
+Leaf certificates should match what the stack uses for identity (OpenSearch leaf CN=`opensearch` with SANs covering how you reach the API; Dashboards leaf CN=`opensearch-dashboards`; ingest client CN=`client`). Clients that verify TLS must trust `root-ca.pem` (or use an insecure trust mode deliberately).
 
 Optional: `root-ca-key.pem` if you want the stack tooling able to mint additional leaf certificates from that CA.
 
@@ -128,7 +130,7 @@ git pull
 scripts/start.sh # or .\scripts\start.ps1 on Windows
 ```
 
-Upgrading with the same `DATA_VOLUME_ROOT` preserves your data, existing users, and passwords. It does not remove accounts created by earlier versions.
+Upgrading with the same `DATA_VOLUME_ROOT` preserves your data, existing users, and passwords. It does not remove accounts created by earlier versions. The next start adds `client.pem` and `client-key.pem` when they are missing and enables certificate authentication in the saved security configuration.
 
 ## Contributing and license
 

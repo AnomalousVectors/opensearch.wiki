@@ -8,7 +8,7 @@ When documents exist in OpenSearch, Dashboards is is a great place to start anal
 - Browse and filter records in **Discover** (Lucene or DQL)
 - Inspect structured fields
 
-If needed, accept the browser warning for the local self-signed certificate. Sign in as `admin` with your current [OpenSearch admin password](Home#admin-password).
+If needed, accept the browser warning for the local self-signed certificate. Sign in as `admin` with your current [OpenSearch admin password](Home#admin-password). Dashboards does not use the ingest-client certificate; that certificate is for OpenSearch API clients.
 
 ## Useful Endpoints
 
